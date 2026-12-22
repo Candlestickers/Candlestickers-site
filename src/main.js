@@ -1,14 +1,8 @@
 import './style.css';
 
-// <1 = normal parallax, 1 = no parallax, >1 = scroll faster than webpage
-const BG_PARALLAX = 2;
-const BG_TOP = '#0e012cff'
-const BG_BOTTOM = '#4a0a8eff'
-
-const PARALLAX_MAX = 0.5;
+const PARALLAX_MAX = 0.2;
 const STAR_MIN = 1;
 const STAR_MAX = 3;
-const STAR_GROW = 3;
 
 var meteorLen = 0;
 const METEOR_LEN_MAX = 150;
@@ -17,7 +11,6 @@ const METEOR_EASE_OUT = 0.05;
 const METEOR_SCROLL_BUFFER = 300; // this many pixels away from the bottom of the screen = show meteors
 
 let mouse = { x: 0, y: 0 }; // mouse position (see mousemove listener)
-var distToMouse = (x, y) => Math.sqrt((x - mouse.x) ** 2 + (y - mouse.y) ** 2);
 
 /////////////////////////////
 // BACKGROUND STARS CANVAS //
@@ -48,31 +41,12 @@ for (let i = 0; i < 10; i++) {
 }
 
 function drawBackground() {
-    // GRADIENT
-    var scrollRatio = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-
-    // clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height); // clear canvas 
-    // var constellation = [];
-    
-    // adding background gradient
-    // determine pan amount based on scrolled amount
-    let gradientPan = scrollRatio * BG_PARALLAX;
-    // gradient is taller than window height to allow panning gradient up when scrolling
-    const gradient = ctx.createLinearGradient(0, -(canvas.height * gradientPan), 0, canvas.height * (1 + BG_PARALLAX - gradientPan));
-    // add stops and fill
-    gradient.addColorStop(0, BG_TOP); // top color
-    gradient.addColorStop(1, BG_BOTTOM); // bottom color
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // clear canvas
 
     // STARS
     stars.map((value) => {
         let canvasX = value.x * canvas.width;
         let canvasY = value.y * canvas.height - window.scrollY * value.parallax;
-        while(canvasY < -(value.radius + STAR_GROW)/2) canvasY += canvas.height + value.radius + STAR_GROW; // wrap: ensure star is fully off screen (and also mod doesn't work with negative numbers?)
-
-        // let xy = [canvasX, canvasY];
 
         // draw
         ctx.beginPath();
@@ -80,15 +54,11 @@ function drawBackground() {
         ctx.arc(
             canvasX,
             canvasY,
-            // magic math for stars growing if the mouse is close
-            value.radius + STAR_GROW/(distToMouse(canvasX, canvasY)**2/100 + 1),
+            value.radius,
             0, Math.PI * 2
         );
         ctx.fillStyle = 'white';
         ctx.fill();
-
-//         if (distToMouse(...xy) <= 200)
-//             constellation.push([...xy, 1 / distToMouse(...xy)]);
     });
 
     // METEORS
@@ -112,27 +82,6 @@ function drawBackground() {
         ctx.lineTo(canvasX - meteorLen, canvasY + meteorLen/2);
 
         ctx.stroke();
-
-
-        // if (constellation.length) {
-        //     for (var i = 1; i < constellation.length; i++) {
-        //         ctx.beginPath();
-        //         ctx.moveTo(...constellation[i - 1]);
-        //         ctx.lineWidth = constellation[i][2];
-        //         ctx.lineTo(...constellation[i]);
-        //         ctx.stroke();
-        //     }
-        // }
-
-
-        // ctx.arc(
-        //     value.x * canvas.width,
-        //     document.documentElement.scrollHeight - value.y * canvas.height/2 - (scrollY + 150),
-        //     value.radius * 5,
-        //     0,
-        //     Math.PI*2
-        //   );
-        //   ctx.fill();
     });
 }
 
