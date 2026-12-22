@@ -129,7 +129,7 @@ p {
 }
 
 .download-button {
-  font-size: 35px;
+  height: 35px;
   cursor: pointer;
   transform: scale(1);
   /* shadow */
