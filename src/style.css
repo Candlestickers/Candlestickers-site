@@ -60,12 +60,7 @@ h1 {
 }
 
 h2 {
-  text-align: center;
   font-size: 30px;
-}
-
-h3 {
-  font-size: 24px;
 }
 
 .subtitle {
@@ -159,6 +154,10 @@ p {
   justify-content: space-between;
 }
 
+.card-row + h1 {
+  margin-top: 32px;
+}
+
 .card {
   width: 100%;
   padding: 16px;
@@ -175,8 +174,55 @@ p {
   margin-right: 32px;
 }
 
+.thanks-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+thanks-entry {
+  font-size: 18px;
+  padding: 16px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #931567;
+  background-color: #2b0a1e;
+  border-radius: 0 0 16px 0; /* bottom right */
+  corner-shape: bevel;
+  white-space: nowrap;
+}
+
+.thanks-list {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
 .card ul {
-  /* list-style: ; */
+  list-style: none;
+  padding-left: 4px;
+}
+
+.card ul li::before {
+  content: "↳ ";
+  color: #ec97bd;
+}
+
+.card ul:last {
+  margin-bottom: 32px;
+}
+
+card-name {
+  font-size: 24px;
+  font-style: bold;
+}
+
+card-name-small {
+  font-size: 20;
+}
+
+.nickname {
+  color: rgb(155, 155, 155);
 }
 
 /* SHOWCASE */
