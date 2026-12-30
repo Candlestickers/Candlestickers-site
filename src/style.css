@@ -149,19 +149,21 @@ p {
   text-shadow: 0 0 20px rgb(255, 255, 255);
 }
 
-.card-row {
-  display: flex;
-  justify-content: space-between;
-}
+/* TEAM AND SPECIAL THANKS */
 
-.card-row + h1 {
+member-grid, thanks-list {
   margin-top: 32px;
+  margin-bottom: 32px;
 }
 
-.card {
-  width: 100%;
+member-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+member-entry {
   padding: 16px;
-  margin-top: 32px;
   border-width: 8px;
   border-style: solid;
   border-color: #c9075f;
@@ -170,11 +172,22 @@ p {
   corner-shape: bevel;
 }
 
-.card:not(:last-child) {
-  margin-right: 32px;
+member-name {
+  font-size: 24px;
+  font-style: bold;
 }
 
-.thanks-list {
+/* arrow for bullet points */
+member-entry ul {
+  list-style: none;
+  padding-left: 4px;
+}
+member-entry ul li::before {
+  content: "↳ ";
+  color: #ec97bd;
+}
+
+thanks-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -193,35 +206,7 @@ thanks-entry {
   white-space: nowrap;
 }
 
-.thanks-list {
-  margin-top: 32px;
-  margin-bottom: 32px;
-}
-
-.card ul {
-  list-style: none;
-  padding-left: 4px;
-}
-
-.card ul li::before {
-  content: "↳ ";
-  color: #ec97bd;
-}
-
-.card ul:last {
-  margin-bottom: 32px;
-}
-
-card-name {
-  font-size: 24px;
-  font-style: bold;
-}
-
-card-name-small {
-  font-size: 20;
-}
-
-.nickname {
+alt-name {
   color: rgb(155, 155, 155);
 }
 
