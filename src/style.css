@@ -29,6 +29,22 @@ nav ul {
 nav ul li {
   align-items: center;
   font-size: 20px;
+  margin: auto;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  display: flex;
+  z-index: 5;
+  cursor: pointer;
+  color: white;
+  animation: transform 1s ease;
+  text-shadow: #000000 0px -1px 10px ;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+nav li:hover {
+    transform: scale(1.1);
+    transition: transform 0.5s ease;
 }
 
 #home-button {
@@ -48,12 +64,7 @@ h1 {
 }
 
 h2 {
-  text-align: center;
   font-size: 30px;
-}
-
-h3 {
-  font-size: 24px;
 }
 
 .subtitle {
@@ -66,6 +77,7 @@ h3 {
   position: relative;
   padding: 32px;
   margin-top: 32px;
+  margin-bottom: 32px;
   border-width: 16px;
   border-style: solid;
   border-color: #FF871E;
@@ -141,23 +153,65 @@ p {
   text-shadow: 0 0 20px rgb(255, 255, 255);
 }
 
-ul li {
-  margin: auto;
-  margin-top: 5px;
-  margin-bottom: 5px;
-  display: flex;
-  z-index: 5;
-  cursor: pointer;
-  color: white;
-  animation: transform 1s ease;
-  text-shadow: #000000 0px -1px 10px ;
-  transform: scale(1);
-  transition: transform 0.3s ease;
+/* TEAM AND SPECIAL THANKS */
+
+member-grid, thanks-list {
+  margin-top: 32px;
+  margin-bottom: 32px;
 }
 
-li:hover {
-    transform: scale(1.1);
-    transition: transform 0.5s ease;
+member-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+member-entry {
+  padding: 16px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: #c9075f;
+  background-color: #320b18;
+  border-radius: 0 0 32px 0; /* bottom right */
+  corner-shape: bevel;
+}
+
+member-name {
+  font-size: 24px;
+  font-style: bold;
+}
+
+/* arrow for bullet points */
+member-entry ul {
+  list-style: none;
+  padding-left: 4px;
+}
+member-entry ul li::before {
+  content: "↳ ";
+  color: #ec97bd;
+}
+
+thanks-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+thanks-entry {
+  font-size: 18px;
+  padding: 12px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #931567;
+  background-color: #2b0a1e;
+  border-radius: 0 0 16px 0; /* bottom right */
+  corner-shape: bevel;
+  white-space: nowrap;
+}
+
+alt-name {
+  color: rgb(155, 155, 155);
 }
 
 /* SHOWCASE */
@@ -230,6 +284,8 @@ footer img {
 }
 
 footer ul {
+  align-items: center;
+  list-style: none;
   background-color: black;
   display: flex;
   flex: 1 1 0;
