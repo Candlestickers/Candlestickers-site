@@ -114,49 +114,23 @@ p {
   
 }
 
-.launch-button {
+.action {
+  text-decoration: none;
   padding: 8px;
   display: flex;
   background-color: #000000;
   font-size: 24px;
   color: #ffffff;
   cursor: pointer;
-  border-radius: 8px;
-  border-color: white;
-
-    /* transform: scale(1); */
-    /* transition: transform 0.3s ease, box-shadow 5s ease; */
+  border: 1px solid white;
+  border-radius: 0 0 12px 0;
+  corner-shape: bevel;
 }
 
-.launch-button:hover {
+.action:hover {
   color: #000000;
   background-color: #FFFFFF;
-  /* transform: scale(1.1); */
   box-shadow: 0 0 20px white;
-  /* transition: transform 0.3s ease, box-shadow 0.5s ease-out, background-color 0.3s ease, color 0.3s ease; */
-  /* #FF8000 */
-}
-
-.download-button {
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: none;
-  margin: none;
-  align-content: center;
-
-  /* transform: scale(1); */
-  /* shadow */
-  /* transition: transform 0.3s ease, text-shadow 1s ease; */
-}
-
-.download-button img {
-  height: 35px;
-}
-
-.download-button:hover {
-  /* transform: scale(1.5); */
-  /* text-shadow: 0 0 20px rgb(255, 255, 255); */
 }
 
 /* TEAM AND SPECIAL THANKS */
